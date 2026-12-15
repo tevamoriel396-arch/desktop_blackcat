@@ -1,0 +1,1 @@
+const {contextBridge,ipcRenderer}=require('electron');contextBridge.exposeInMainWorld('pet',{drag:v=>ipcRenderer.send('drag',!!v),pass:v=>ipcRenderer.send('pass',!!v),menu:()=>ipcRenderer.send('menu'),onAction:fn=>ipcRenderer.on('action',(_,v)=>fn(v))});
