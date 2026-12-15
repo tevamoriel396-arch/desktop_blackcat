@@ -1,8 +1,8 @@
 # canny · 2D 红蝴蝶结黑猫桌宠
 
-v1.2.0 · 陪伴、趴睡、吃饭、舔爪和开心。移动鼠标，canny 会转头看你。
+v1.2.1 · 陪伴、趴睡、吃饭、舔爪和开心。移动鼠标，canny 会转头看你。
 
-**[直接下载 Windows 安装包](https://github.com/tevamoriel396-arch/desktop_blackcat/releases/download/v1.2.0/BlackCat.Setup.1.2.0.exe)** · **[直接下载便携版](https://github.com/tevamoriel396-arch/desktop_blackcat/releases/download/v1.2.0/BlackCat.1.2.0.exe)** · [全部版本](https://github.com/tevamoriel396-arch/desktop_blackcat/releases/latest)
+**[直接下载 Windows 安装包](https://github.com/tevamoriel396-arch/desktop_blackcat/releases/download/v1.2.1/BlackCat.Setup.1.2.1.exe)** · **[直接下载便携版](https://github.com/tevamoriel396-arch/desktop_blackcat/releases/download/v1.2.1/BlackCat.1.2.1.exe)** · [全部版本](https://github.com/tevamoriel396-arch/desktop_blackcat/releases/latest)
 
 安装版可选择安装目录；便携版放在固定文件夹后运行。普通用户不需要安装开发工具。[备用构建下载入口](https://github.com/tevamoriel396-arch/desktop_blackcat/actions/workflows/windows.yml)（需要登录 GitHub）。
 

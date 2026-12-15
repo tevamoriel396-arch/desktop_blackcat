@@ -1,6 +1,6 @@
 {
   "name": "desktop-blackcat",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "canny · 2D 黑猫桌宠",
   "main": "main.cjs",
   "scripts": {
