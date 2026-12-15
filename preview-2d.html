@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>canny · 黑猫日常</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#392629;--red:#bd283b;font:16px "Microsoft YaHei",sans-serif}
+body{margin:0;background:#fff8f3;min-height:100svh;display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(#ad593319 .9px,transparent 1px) center/23px 23px;mask-image:radial-gradient(ellipse,transparent 12%,#000 98%)}
+header{display:flex;width:100%;justify-content:space-between;align-items:center;padding:clamp(14px,3vh,30px) 5vw 0}
+h1{font:bold italic 42px/.96 Georgia,serif;letter-spacing:-2px;color:var(--red);margin:0;display:flex;align-items:center;gap:10px}
+h1 svg{width:42px;height:34px}
+button{font:inherit;cursor:pointer;color:inherit;background:transparent;border:0;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .18s,color .18s,transform .18s}
+button:hover{transform:translateY(-2px);color:var(--red);background:#fff0eb}
+button:focus-visible,canvas:focus-visible{outline:3px solid #d18077;outline-offset:3px}
+button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#chat{border:1px solid #e9cdc3;border-radius:40px;color:#a42a3c;background:#fffcfa;padding:11px 19px;font-size:15px}
+main{flex:1;display:grid;align-content:center;justify-items:center;width:100%;padding-bottom:12px}
+.scene{position:relative;width:min(98vw,820px,calc((100svh - 190px)*1.29));min-width:min(98vw,430px);aspect-ratio:900/700}
+canvas{width:100%;position:absolute;bottom:-10%;left:0;cursor:default;touch-action:manipulation}
+#bubble{position:absolute;left:50%;bottom:78%;transform:translate(-50%,5px);width:max-content;max-width:min(84vw,325px);padding:10px 16px;border-radius:20px;background:#fff;box-shadow:0 6px 22px #99454a12;border:1px solid #ecd4cb;font-size:16px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;text-align:center}
+#bubble.show{opacity:1;transform:translate(-50%,0)}
+#bubble:after{content:'';position:absolute;bottom:-8px;left:calc(50% - 7px);width:14px;height:14px;background:white;border-bottom:1px solid #ecd4cb;border-right:1px solid #ecd4cb;transform:rotate(45deg)}
+#bubble img{display:block;max-height:clamp(55px,11svh,108px);max-width:115px;border-radius:12px}
+#bubble:has(img){padding:7px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;position:relative;background:#ffffffea;border:1px solid #f0dcd4;box-shadow:0 7px 26px #8248440d;padding:8px;border-radius:32px;max-width:96vw}
+nav button{padding:12px clamp(10px,1.2vw,19px);border-radius:28px;font-size:15px}
+button.active{background:var(--red);color:white;box-shadow:0 3px 7px #a61f3821}
+footer{font-size:14px;color:#866964;text-align:center;padding:18px 8px 6px;letter-spacing:.03em}
+header{position:relative;z-index:2}
+@media(max-width:760px){nav{width:min(94vw,420px);border-radius:24px;gap:4px}nav button{font-size:14px;padding:10px 9px;gap:5px}h1{font-size:34px}h1 svg{width:33px}#chat{font-size:14px;padding:9px 14px}.scene{margin-top:48px;margin-bottom:20px}#bubble{font-size:14px;bottom:80%}}
+</style>
+<header>
+<h1><svg viewBox="0 0 60 46" fill="currentColor"><path d="M26 17Q-3 -8 2 19Q-3 46 26 27M34 17Q63 -8 58 19Q63 46 34 27M24 26L13 43L23 40L26 45L30 29L35 45L38 40L48 43L35 25"/><rect x="24" y="13" width="12" height="17" rx="5" stroke="#fff8f3" stroke-width="2"/></svg>canny</h1>
+<button id="chat"><svg viewBox="0 0 24 24"><path d="M4 17Q1 14 2 9Q3 3 12 3Q22 3 22 11Q22 19 11 19L5 22Z"/><path d="M8 11h.1M12 11h.1M16 11h.1" stroke-width="2.5"/></svg>看看气泡</button>
+</header>
+<main>
+<div class="scene">
+<canvas id="cat" width="900" height="900" tabindex="0" role="button" aria-label="轻点 canny 换动作"></canvas>
+<div id="bubble" role="status"></div>
+</div>
+<nav aria-label="选择动作"></nav>
+<footer>轻点小猫换动作　·　移动鼠标逗逗它</footer>
+</main>
+<script src="preview-run.js"></script>
+<script src="preview-roll.js"></script>
+<script src="preview-2d.js"></script>
+</html>
