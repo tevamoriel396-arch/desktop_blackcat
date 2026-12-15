@@ -1,6 +1,8 @@
-# canny · 红蝴蝶结黑猫桌宠
+# canny · 2D 红蝴蝶结黑猫桌宠
 
-**[直接下载 Windows 安装包](https://github.com/tevamoriel396-arch/desktop_blackcat/releases/download/v1.1.0/BlackCat.Setup.1.1.0.exe)** · **[直接下载便携版](https://github.com/tevamoriel396-arch/desktop_blackcat/releases/download/v1.1.0/BlackCat.1.1.0.exe)** · [全部版本](https://github.com/tevamoriel396-arch/desktop_blackcat/releases/latest)
+v1.2.0 · 陪伴、趴睡、吃饭、舔爪和开心。移动鼠标，canny 会转头看你。
+
+**[直接下载 Windows 安装包](https://github.com/tevamoriel396-arch/desktop_blackcat/releases/download/v1.2.0/BlackCat.Setup.1.2.0.exe)** · **[直接下载便携版](https://github.com/tevamoriel396-arch/desktop_blackcat/releases/download/v1.2.0/BlackCat.1.2.0.exe)** · [全部版本](https://github.com/tevamoriel396-arch/desktop_blackcat/releases/latest)
 
 安装版可选择安装目录；便携版放在固定文件夹后运行。普通用户不需要安装开发工具。[备用构建下载入口](https://github.com/tevamoriel396-arch/desktop_blackcat/actions/workflows/windows.yml)（需要登录 GitHub）。
 
@@ -13,7 +15,7 @@
 - 气泡每次只显示一句话或一张图片，5–9 秒后消失，随后安静 40–150 秒。首次等待 25–70 秒；从用户提供的八句话和八张图片中随机选择。
 - 右键还能指定动作、切换置顶、退出。
 
-透明区域鼠标穿透是指小猫周围空白不挡住点击桌面，没有激光雷达、摄像头或扫描功能。
+透明区域鼠标穿透是指小猫周围空白不挡住点击桌面，可以直接操作下面的窗口。
 
 ## 验证说明
 自动打包成功只代表安装包生成成功。实际动画、拖动、缩放、开机自启和不同显示比例仍需 Windows 实机运行检查，不需要普通用户搭建开发环境。未宣称已完成实机验收。安装包未签名。
