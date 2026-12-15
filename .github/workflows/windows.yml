@@ -1,7 +1,7 @@
 name: Windows package
 on: [workflow_dispatch, push]
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: windows-latest
@@ -18,3 +18,17 @@ jobs:
         with:
           name: BlackCat-Windows
           path: dist/*.exe
+      - name: Publish installer downloads
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = (Get-Content package.json | ConvertFrom-Json).version
+          gh release view "v$version" --repo $env:GITHUB_REPOSITORY 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create "v$version" --repo $env:GITHUB_REPOSITORY --title "canny $version" --notes "Windows x64 installer and portable edition." --target $env:GITHUB_SHA
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          $files = Get-ChildItem dist/*.exe | ForEach-Object { $_.FullName }
+          gh release upload "v$version" @files --repo $env:GITHUB_REPOSITORY --clobber
+          exit $LASTEXITCODE

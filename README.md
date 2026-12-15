@@ -1,8 +1,8 @@
 # canny · 红蝴蝶结黑猫桌宠
 
-[下载 Windows 安装包和便携版](https://github.com/tevamoriel396-arch/desktop_blackcat/actions/workflows/windows.yml)
+**[直接下载 Windows 安装包](https://github.com/tevamoriel396-arch/desktop_blackcat/releases/download/v1.1.0/BlackCat.Setup.1.1.0.exe)** · **[直接下载便携版](https://github.com/tevamoriel396-arch/desktop_blackcat/releases/download/v1.1.0/BlackCat.1.1.0.exe)** · [全部版本](https://github.com/tevamoriel396-arch/desktop_blackcat/releases/latest)
 
-打开上面的链接，选择最新绿色成功的构建，在页面底部 Artifacts 下载 canny-Windows，解压后选择 Setup 安装版或便携版。需要登录 GitHub。普通用户不需要安装开发工具。
+安装版可选择安装目录；便携版放在固定文件夹后运行。普通用户不需要安装开发工具。[备用构建下载入口](https://github.com/tevamoriel396-arch/desktop_blackcat/actions/workflows/windows.yml)（需要登录 GitHub）。
 
 ## 使用
 - 左键轻点：随机切换到另一个动作。
@@ -21,3 +21,4 @@
 ## 开发
 Node.js 22；npm install；npm start；npm run dist。
 图片为用户提供的气泡素材，不意味着授予第三方图片版权。
+
