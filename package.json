@@ -1,1 +1,38 @@
-{"name":"desktop-blackcat","version":"1.0.0","description":"A playful 3D black cat desktop companion","main":"main.cjs","scripts":{"start":"electron .","dist":"electron-builder --win nsis portable"},"dependencies":{"three":"0.180.0"},"devDependencies":{"electron":"^39.0.0","electron-builder":"^26.0.12"},"build":{"appId":"com.blackcat.desktop","productName":"BlackCat","files":["main.cjs","preload.cjs","index.html","pet.js","node_modules/three/**/*"],"win":{"target":["nsis","portable"]},"nsis":{"oneClick":false,"allowToChangeInstallationDirectory":true}}}
+{
+  "name": "desktop-blackcat",
+  "version": "1.0.0",
+  "description": "A playful 3D black cat desktop companion",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable --publish never"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.blackcat.desktop",
+    "productName": "BlackCat",
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "index.html",
+      "pet.js",
+      "node_modules/three/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
