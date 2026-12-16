@@ -299,18 +299,37 @@ function point(e){
   return [(e.clientX-box.left)*900/box.width,(e.clientY-box.top)*900/box.height];
 }
 function onCat(x,y){
-  return x>=0&&y>=0&&x<900&&y<900&&c.getImageData(x,y,1,1).data[3]>145;
+  const scale=canvas.width/900;
+  return x>=0&&y>=0&&x<900&&y<900&&c.getImageData(Math.floor(x*scale),Math.floor(y*scale),1,1).data[3]>145;
 }
-window.addEventListener('pointermove',e=>{
+function trackPointer(e){
   const [x,y]=point(e);
   gaze.tx=limit((x-450)/250,-1,1);gaze.ty=limit((y-485)/210,-1,1);
   gaze.expires=performance.now()/1000+2.2;gaze.change=0;
-  canvas.style.cursor=onCat(x,y)?'pointer':'default';
-});
+  const hit=onCat(x,y);
+  canvas.style.cursor=hit?'pointer':'default';
+  return hit;
+}
+if(!window.pet)window.addEventListener('pointermove',trackPointer);
 if(!window.pet)canvas.onclick=e=>{if(onCat(...point(e)))changeMotion()};
 canvas.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();changeMotion()}};
-let holding=false;
-function frame(ms){
+let holding=false, timer, dirtySize=true;
+window.addEventListener('resize',()=>{dirtySize=true});
+function wake(){
+  clearTimeout(timer);
+  if(!document.hidden)frame();
+}
+document.addEventListener('visibilitychange',wake);
+function frame(){
+  const ms=performance.now();
+  if(dirtySize){
+    const side=limit(Math.ceil(canvas.getBoundingClientRect().width*window.devicePixelRatio),1,900);
+    if(canvas.width!==side){
+      canvas.width=canvas.height=side;
+      c.setTransform(side/900,0,0,side/900,0,0);
+    }
+    dirtySize=false;
+  }
   const t=ms/1000;
   if(!holding&&t>=next)changeMotion();
   if(t>=nextChat)chat();
@@ -320,7 +339,9 @@ function frame(ms){
   c.clearRect(0,0,900,900);
   if(state==='sleep')drawNap(elapsed,pose);
   else drawSeated(elapsed,pose,state);
-  requestAnimationFrame(frame);
+  // Avoid waking on every display refresh, especially on high-refresh screens.
+  const fps=state==='sleep'?6:state==='idle'?(t<gaze.expires?24:15):24;
+  timer=setTimeout(frame,Math.max(1,1000/fps-(performance.now()-ms)));
 }
 if(window.pet){
   const api=window.pet;
@@ -334,7 +355,7 @@ if(window.pet){
     document.body.classList.toggle('resizing',enabled);
     through(false);
   }
-  api.onAction(key=>{if(motions[key])selectMotion(key)});
+  api.onAction(key=>{if(motions[key]){selectMotion(key);wake()}});
   api.onResize(()=>mode(!sizing));
   document.querySelector('#done').onclick=()=>mode(false);
   window.addEventListener('keydown',e=>{if(e.key==='Escape')mode(false)});
@@ -352,7 +373,7 @@ if(window.pet){
     e.target.setPointerCapture(e.pointerId);
   });
   window.addEventListener('pointermove',e=>{
-    if(!press){through(!sizing&&!onCat(...point(e)));return}
+    if(!press){through(!sizing&&!trackPointer(e));return}
     if(e.pointerId!==press.id)return;
     const dx=e.screenX-press.x,dy=e.screenY-press.y;
     if(press.resize&&sizing)api.size(press.size+(Math.abs(dx)>Math.abs(dy)?dx:dy));
@@ -365,10 +386,10 @@ if(window.pet){
     next=Math.max(next,performance.now()/1000+2);
     press=null;
     api.drag(false);
-    if(click)changeMotion();
+    if(click){changeMotion();wake()}
   }
   for(const event of ['pointerup','pointercancel','lostpointercapture','blur'])window.addEventListener(event,finish);
 }
 
 selectMotion('idle');
-requestAnimationFrame(frame);
+wake();
